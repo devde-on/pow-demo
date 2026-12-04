@@ -2,7 +2,7 @@
 <html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'">
-<title>POW – Designpreview v8 · 500 fiktive posteringer</title>
+<title>POW – Designpreview v9 · 500 fiktive posteringer</title>
 <style>
 :root{--ink:#17243a;--blue:#285a83;--bg:#f4f6f8;--line:#dce4ec;--muted:#607285;--warm:#a36327}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.48 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -111,8 +111,23 @@ main{min-width:0;padding:27px 32px 95px}.head{display:flex;justify-content:space
  .txDate{display:block;font-size:11px;margin-top:3px}
  .txQuickAction{width:34px;height:34px}
 }
+
+/* v9: button on far right, large centered touch target and robust mobile dialog */
+.txTop{display:flex;align-items:flex-start;gap:8px}
+.txCompact .txMain{flex:1;min-width:0;grid-column:auto}
+.txQuickAction{flex:0 0 42px;display:flex!important;align-items:center!important;justify-content:center!important;place-items:center;min-width:42px!important;min-height:42px!important;width:42px!important;height:42px!important;margin:0!important;padding:0!important;font-size:23px!important;line-height:1!important;max-width:none!important;text-align:center;grid-column:auto;grid-row:auto}
+#categoryModal .modalPanel{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+#categoryModal .modalActions{position:sticky;bottom:0;background:#fff;padding:12px 0;z-index:2;display:flex;gap:8px}
+#categoryModal .modalActions button{min-height:48px;touch-action:manipulation;flex:1}
+#categoryModal .modalActions .primary{font-weight:700}
+@media(max-width:740px){
+ .txTop{display:flex!important;align-items:flex-start}
+ .txCompact .txMain{flex:1!important;min-width:0}
+ .txQuickAction{flex:0 0 42px!important;align-self:start!important}
+ #categoryModal .modalPanel{max-height:calc(100dvh - 12px);padding-bottom:8px}
+}
 </style></head>
-<body><div class="wrap"><aside><div class="logo">POW</div><div class="sub">Privatøkonomi · Demo v8</div><nav class="menu" id="sidemenu"><button data-screen="dashboard" class="active">Overblik</button><button data-screen="transactions">Posteringer</button><button data-screen="import">Import</button><button data-screen="statistics">Statistik</button><button data-screen="more">Mere</button></nav></aside>
+<body><div class="wrap"><aside><div class="logo">POW</div><div class="sub">Privatøkonomi · Demo v9</div><nav class="menu" id="sidemenu"><button data-screen="dashboard" class="active">Overblik</button><button data-screen="transactions">Posteringer</button><button data-screen="import">Import</button><button data-screen="statistics">Statistik</button><button data-screen="more">Mere</button></nav></aside>
 <main><div class="head"><div><h1 id="title">Overblik</h1><p class="lead" id="lead">500 fiktive posteringer · 12 måneder</p></div><div class="tag">Kun eksempeldata · kategorisering gemmes kun midlertidigt</div></div>
 <section id="dashboard"><div class="control" id="overviewFilters"><label for="overviewMonth">Vis måned<select id="overviewMonth"></select></label><div class="customDates"><label for="overviewFrom">Eller vælg dato fra<input type="date" id="overviewFrom"></label><label for="overviewTo">Til dato<input type="date" id="overviewTo"></label><button class="toolbutton" id="resetOverviewPeriod" type="button">Brug måned</button></div></div><div class="stats"><div class="card"><button class="kpiButton" id="showIncome" type="button"><small>Indtægter</small><strong id="income">—</strong><span class="hint">Se alle indtægter i perioden →</span></button></div><div class="card"><button class="kpiButton" id="showExpense" type="button"><small>Udgifter</small><strong id="expense">—</strong><span class="hint">Se alle udgifter i perioden →</span></button></div><div class="card"><button class="kpiButton" id="showNet" type="button"><small>Resultat</small><strong id="net">—</strong><span class="hint">Se posteringerne i perioden →</span></button></div></div><div class="columns"><div class="card"><div class="rowbetween"><strong>Udgifter efter hovedkategori</strong><button class="toolbutton" id="expandAll">Fold alle ud</button></div><div class="toggle"><button id="bars" class="on">Søjler</button><button id="piebutton">Lagkage</button></div><div id="barsview"></div><div id="pieview" hidden><div class="pie" id="pie" role="img" aria-label="Fordeling af fiktive udgifter i lagkagediagram"></div><div id="pielegend" class="muted"></div></div></div><div class="card"><strong>Til gennemgang</strong><p id="reviewCount" style="font-size:27px;color:#a35b1b;font-weight:700;margin:9px 0">—</p><p class="muted">Posteringer afventer gennemgang. Resten af appen kan bruges imens.</p><button class="toolbutton" id="goReview">Vis posteringer til gennemgang</button></div></div></section>
 <section id="transactions" hidden><div class="filters"><label>Søg efter tekst<input type="search" id="search" placeholder="F.eks. indkøb"></label><label>Måned<select id="month"></select></label><label>Status<select id="status"><option value="">Alle posteringer</option><option value="godkendt">Godkendte</option><option value="kræver_gennemgang">Alle til gennemgang</option><option value="konflikt">Kategori skal afklares</option><option value="ukategoriseret">Ukategoriserede</option><option value="til_gennemgang">Til gennemgang</option></select></label><label>Kategori<select id="category"><option value="">Alle kategorier</option></select></label><label>Type<select id="transactionType"><option value="">Alle typer</option><option value="indtægt">Indtægter</option><option value="udgift">Udgifter</option><option value="overførsel">Overførsler</option></select></label><label>Fra dato<input id="dateFrom" type="date"></label><label>Til dato<input id="dateTo" type="date"></label><div class="filterButtons"><button type="button" class="toolbutton" id="resetTxFilters">Nulstil filtre</button></div></div><div class="activeFilters" id="activeFilters" role="status" aria-live="polite"></div><div class="tools"><button class="toolbutton" id="selecttoggle">Markér flere</button><button class="toolbutton" id="selectvisible" hidden>Vælg alle filtrerede</button><button class="toolbutton" id="clear" hidden>Ryd markering</button></div><p class="muted" id="count" role="status" aria-live="polite"></p><div id="rows"></div><div class="confirmation" id="categoryFeedback" hidden role="status" aria-live="polite"></div><div class="selection" id="selSummary" hidden></div><div class="pagination"><button id="prev">Forrige</button><span id="page"></span><button id="next">Næste</button></div></section>
@@ -120,7 +135,7 @@ main{min-width:0;padding:27px 32px 95px}.head{display:flex;justify-content:space
  <section class="modalPanel" role="dialog" aria-modal="true" aria-labelledby="catTitle">
   <h2 id="catTitle">Vælg kategori · DEMO</h2>
   <div class="infoBanner">Ændringer gælder kun i denne åbne prototype. Ingen regler eller posteringer gemmes på en server.</div>
-  <div id="renameArea" class="renameArea"><label class="field" for="editDescription">Posteringens titel <input id="editDescription" type="text" maxlength="160" placeholder="Posteringens titel"></label><button type="button" id="saveDescription">Gem titel</button><span id="renameFeedback" role="status" aria-live="polite"></span></div>
+  <div id="renameArea" class="renameArea"><label class="field" for="editDescription">Posteringens titel <input id="editDescription" type="text" maxlength="160" list="knownDescriptions" autocomplete="off" placeholder="Posteringens titel"><datalist id="knownDescriptions"></datalist></label><span id="renameFeedback" role="status" aria-live="polite"></span></div>
   <p id="catContext"></p>
   <label class="field" for="catChoice">Kategori og underkategori
    <select id="catChoice"><option value="">Vælg en kategori…</option></select>
@@ -134,7 +149,7 @@ main{min-width:0;padding:27px 32px 95px}.head{display:flex;justify-content:space
     <input id="matchText" type="text" maxlength="100" placeholder="Indtast søgetekst"></label>
     <p class="muted">Reglen oprettes kun, hvis du aktivt vælger denne mulighed. Eksisterende manuelt ændrede posteringer overskrives ikke.</p></div>
   <div class="previewAffected" id="catPreview" role="status" aria-live="polite">Vælg kategori og rækkevidde for at se konsekvensen.</div><div class="inlineHint" id="catValidation" aria-live="polite"></div>
-  <div class="modalActions"><button type="button" id="catCancel">Annuller</button><button type="button" class="primary" id="catSave" disabled>Bekræft kategorisering</button></div>
+  <div class="modalActions"><button type="button" id="catCancel">Annuller</button><button type="button" class="primary" id="catSave" disabled>Gem</button></div>
  </section></div>
  <section id="import" hidden><div class="card"><h2 class="section-title">CSV-import</h2><p class="muted">Demovisning af den godkendte tretrinsguide. Import er ikke aktiveret i denne previewfil.</p><div class="step"><span class="number">1</span><div><strong>Vælg fil</strong><div class="muted">Bankens CSV-fil vælges i den færdige POW-app. Ingen filindlæsning her.</div></div></div><div class="step"><span class="number">2</span><div><strong>Forhåndsvisning og dubletkontrol</strong><div class="muted">Kontrollér overlap og poster til gennemgang, før noget gemmes.</div></div></div><div class="step"><span class="number">3</span><div><strong>Godkend import</strong><div class="muted">Først efter bekræftelse overføres nye posteringer til den fælles database.</div></div></div><p class="chip">Denne side er kun et designudkast. Ingen upload eller skrivning.</p></div></section>
 <section id="statistics" hidden><div class="card"><h2 class="section-title">Statistik · 12 måneder</h2><p class="muted">Alle tal herunder beregnes ud fra de samme 500 fiktive posteringer som dashboardet og posteringslisten.</p><div class="rowbetween"><strong>Udgifter efter måned</strong><span class="chip" id="statsMonths"></span></div><p class="statsHint">Tryk på en måned for at se udgifter fordelt på hovedkategorier. Tryk igen for at lukke.</p><div id="monthBars" style="margin:18px 0"></div><div class="scrollx"><table class="stat-table" aria-label="Månedlige økonomital"><thead><tr><th>Måned</th><th>Indtægter</th><th>Udgifter</th><th>Resultat</th><th>Antal</th></tr></thead><tbody id="statsTable"></tbody></table></div><div class="smallcard"><strong id="avgExpense">—</strong><div class="muted" id="avgDetails">Gennemsnit pr. afsluttet måned, december 2026 ikke medregnet.</div></div></div></section>
@@ -199,7 +214,7 @@ function drawTransactions(){
   const edit=el('button','inlineCategory txQuickAction','✎');edit.type='button';edit.title='Rediger titel og kategori';
   edit.setAttribute('aria-label','Rediger titel og kategori for '+t.description);
   edit.addEventListener('click',()=>openCategoryDialog([t.transaction_id]));
-  top.append(edit,btn);article.append(top);
+  top.append(btn,edit);article.append(top);
   const more=el('div','txdetail',`Kategori: ${t.category} · Underkategori: ${t.subcategory} · Konto-ID: ${t.account_id} · Posterings-ID: ${t.transaction_id}`);
   more.hidden=true;
   btn.addEventListener('click',()=>{more.hidden=!more.hidden;btn.setAttribute('aria-expanded',String(!more.hidden))});
@@ -340,14 +355,17 @@ function refreshCategoryPreview(){
  document.getElementById('matchOptions').hidden=catIsBulk||!(scope==='future'||scope==='history');
  const validation=Boolean(selected) && (catIsBulk || Boolean(scope)) &&
    (catIsBulk||scope==='single'||text.length>=2);
+ const original=demo.find(t=>t.transaction_id===pendingIds[0]);
+ const nextTitle=document.getElementById('editDescription').value.trim();
+ const titleChanged=!catIsBulk&&Boolean(nextTitle)&&Boolean(original)&&nextTitle!==original.description;
  const affected=candidates(),total=affected.reduce((a,t)=>a+t.amount,0);
  const ruleScope=catIsBulk?'kun de markerede':scope==='single'?'kun denne postering':
    scope==='future'?'denne postering og en ny demo-regel for fremtidige match':'historiske match og en demo-regel for fremtiden';
  document.getElementById('catPreview').textContent=validation
    ?`Forhåndsvisning: ${affected.length} posteringer · samlet nettobeløb ${money(total)}. Valgt rækkevidde: ${ruleScope}. ${scope==='history'?'Tidligere manuelle kategoriseringer bevares.':''}`
    :'Vælg kategori og rækkevidde. Ved en regel skal du kontrollere søgeteksten (mindst to tegn).';
- document.getElementById('catSave').disabled=!validation||!affected.length;
- document.getElementById('catValidation').textContent=!selected?'Vælg først en kategori.':!catIsBulk&&!scope?'Vælg dernæst, hvor ændringen skal gælde.':!catIsBulk&&scope!=='single'&&text.length<2?'Kontrollér en søgetekst på mindst to tegn.':(!affected.length?'Ingen posteringer at ændre.':'Klar til at bekræfte kategoriseringen.');
+ document.getElementById('catSave').disabled=!(titleChanged||(validation&&affected.length));
+ document.getElementById('catValidation').textContent=titleChanged&&!selected?'Klar til at gemme titlen.':!selected?'Vælg en kategori, eller ret titlen.':!catIsBulk&&!scope?'Vælg, hvor kategoriseringen skal gælde.':!catIsBulk&&scope!=='single'&&text.length<2?'Kontrollér en søgetekst på mindst to tegn.':(!affected.length?'Ingen posteringer at ændre.':'Klar til at gemme.');
 }
 function openCategoryDialog(ids){
  pendingIds=[...new Set(ids)];catIsBulk=pendingIds.length>1;
@@ -356,6 +374,8 @@ function openCategoryDialog(ids){
  const renameArea=document.getElementById('renameArea');renameArea.hidden=catIsBulk;
  document.getElementById('editDescription').value=primary.description;
  document.getElementById('renameFeedback').textContent='';
+ const suggestions=[...new Set(demo.map(t=>t.description))].filter(Boolean).sort((a,b)=>a.localeCompare(b,'da'));
+ document.getElementById('knownDescriptions').replaceChildren(...suggestions.map(v=>{const el=document.createElement('option');el.value=v;return el}));
  choice.value='';
  document.querySelectorAll('input[name="catScope"]').forEach(r=>r.checked=false);
  document.getElementById('scopeBox').hidden=catIsBulk;
@@ -367,32 +387,34 @@ function openCategoryDialog(ids){
  refreshCategoryPreview();choice.focus();
 }
 function closeCategoryDialog(){document.getElementById('categoryModal').hidden=true;pendingIds=[];}
-function saveDemoDescription(){
- if(catIsBulk||pendingIds.length!==1)return;
- const row=demo.find(t=>t.transaction_id===pendingIds[0]);
- const newTitle=document.getElementById('editDescription').value.trim();
- const feedback=document.getElementById('renameFeedback');
- if(!newTitle){feedback.textContent='Titlen må ikke være tom.';return;}
- row.description=newTitle;
- feedback.textContent='Titel gemt i demoen.';
- document.getElementById('catContext').textContent=`${row.description} · ${money(row.amount)} · ${row.date}`;
- drawTransactions();drawOverview();
-}
 function saveDemoCategories(){
- refreshCategoryPreview();if(document.getElementById('catSave').disabled)return;
- const chosen=categoryChoices.find(c=>c.id===choice.value);if(!chosen)return;
- const scope=chosenScope();const matched=candidates();
- if(!catIsBulk&&pendingIds.length===1){const name=document.getElementById('editDescription').value.trim();if(name)demo.find(t=>t.transaction_id===pendingIds[0]).description=name;}
- // This is intentional user confirmation, and only the in-memory demo array changes.
- for(const row of matched){row.category_id=chosen.id;row.category=chosen.main;row.subcategory=chosen.sub;
-   row.category_source='manuel';row.review_status='godkendt';}
- if(!catIsBulk && (scope==='future'||scope==='history'))simulatedRules.push({category_id:chosen.id,
-   searchText:document.getElementById('matchText').value.trim(),scope});
+ refreshCategoryPreview();
+ const button=document.getElementById('catSave');if(button.disabled)return;
+ const chosen=categoryChoices.find(c=>c.id===choice.value);
+ const scope=chosenScope();
+ const hasValidCategory=Boolean(chosen)&&(catIsBulk||Boolean(scope))&&(catIsBulk||scope==='single'||document.getElementById('matchText').value.trim().length>=2);
+ const matched=hasValidCategory?candidates():[];
+ let titleSaved=false;
+ if(!catIsBulk&&pendingIds.length===1){
+   const row=demo.find(t=>t.transaction_id===pendingIds[0]);
+   const newTitle=document.getElementById('editDescription').value.trim();
+   if(newTitle&&newTitle!==row.description){row.description=newTitle;titleSaved=true;}
+ }
+ if(!titleSaved&&!hasValidCategory)return;
+ for(const row of matched){
+   row.category_id=chosen.id;row.category=chosen.main;row.subcategory=chosen.sub;
+   row.category_source='manuel';row.review_status='godkendt';
+ }
+ if(hasValidCategory&&!catIsBulk&&(scope==='future'||scope==='history')){
+   simulatedRules.push({category_id:chosen.id,searchText:document.getElementById('matchText').value.trim(),scope});
+ }
  const amount=matched.reduce((a,t)=>a+t.amount,0);
  selected.clear();selecting=false;closeCategoryDialog();
- document.getElementById('categoryFeedback').textContent=`Demo: ${matched.length} postering(er) kategoriseret som ${chosen.main} → ${chosen.sub}. Samlet beløb ${money(amount)}. ${simulatedRules.length?'Demo-regler i hukommelsen: '+simulatedRules.length+'.':''} Opdater siden for at nulstille.`;
+ const messages=[];
+ if(titleSaved)messages.push('Titel gemt i demoen.');
+ if(hasValidCategory)messages.push(`${matched.length} postering(er) kategoriseret som ${chosen.main} → ${chosen.sub}. Samlet beløb ${money(amount)}.`);
+ document.getElementById('categoryFeedback').textContent='Demo: '+messages.join(' ')+' Opdater siden for at nulstille.';
  document.getElementById('categoryFeedback').hidden=false;
- // Refresh filters based on updated immutable category IDs.
  const prev=document.getElementById('category').value;document.getElementById('category').replaceChildren();
  option(document.getElementById('category'),'','Alle kategorier');
  for(const cat of catNames)if(cat!=='Ikke kategoriseret')option(document.getElementById('category'),cat,cat);
@@ -405,7 +427,7 @@ document.getElementById('matchText').addEventListener('input',refreshCategoryPre
 for(const r of document.querySelectorAll('input[name="catScope"]'))r.addEventListener('change',refreshCategoryPreview);
 document.getElementById('catCancel').addEventListener('click',closeCategoryDialog);
 document.getElementById('catSave').addEventListener('click',saveDemoCategories);
-document.getElementById('saveDescription').addEventListener('click',saveDemoDescription);
+document.getElementById('editDescription').addEventListener('input',refreshCategoryPreview);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('categoryModal').hidden)closeCategoryDialog()});
 
 showScreen('dashboard');
