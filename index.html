@@ -163,6 +163,9 @@ const money=n=>new Intl.NumberFormat('da-DK',{style:'currency',currency:'DKK'}).
 const nf=n=>new Intl.NumberFormat('da-DK').format(n);
 const fmtMonth=m=>new Intl.DateTimeFormat('da-DK',{month:'long',year:'numeric'}).format(new Date(m+'-01T12:00:00Z'));
 const months=[...new Set(demo.map(x=>x.date.slice(0,7)))].sort().reverse();
+// Only the visual title is editable; original bank description always remains unchanged.
+const demoDisplayTitles=new Map();
+function presentTitle(row){return demoDisplayTitles.get(row.transaction_id)||row.description;}
 const names={konflikt:'Kategori skal afklares',ukategoriseret:'Ukategoriseret',til_gennemgang:'Til gennemgang'};
 const colors=['#275d8c','#3c88a5','#77b09d','#d2a35f','#b8c3d0','#9d83aa','#b27373','#6b9b80','#99795a','#6086c4','#a6b8bf'];
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n}
@@ -184,7 +187,7 @@ function drawTransactions(){
  const term=document.getElementById('search').value.toLocaleLowerCase('da-DK').trim();
  const month=document.getElementById('month').value,status=document.getElementById('status').value,cat=document.getElementById('category').value;
  const txType=document.getElementById('transactionType').value,from=document.getElementById('dateFrom').value,to=document.getElementById('dateTo').value;
- filtered=demo.filter(x=>x.description.toLocaleLowerCase('da-DK').includes(term)
+ filtered=demo.filter(x=>(presentTitle(x).toLocaleLowerCase('da-DK').includes(term)||x.description.toLocaleLowerCase('da-DK').includes(term))
   &&(!month||x.date.startsWith(month))
   &&(!status||(status==='kræver_gennemgang'?x.review_status!=='godkendt':x.review_status===status))
   &&(!cat||(cat==='__uden_kategori__'?!x.category_id:x.category===cat))
@@ -197,10 +200,10 @@ function drawTransactions(){
   const article=el('article','tx txCompact');
   const top=el('div','txTop');
   const btn=el('button','txMain');btn.type='button';btn.setAttribute('aria-expanded','false');
-  btn.setAttribute('aria-label','Vis detaljer for '+t.description);
+  btn.setAttribute('aria-label','Vis detaljer for '+presentTitle(t));
   const left=el('div','txSummary');
   const labelRow=el('div','txTitleRow');
-  labelRow.append(el('strong','txName',t.description),el('span','txDate',t.date.split('-').reverse().join('.')));
+  labelRow.append(el('strong','txName',presentTitle(t)),el('span','txDate',t.date.split('-').reverse().join('.')));
   left.append(labelRow);
   const meta=el('div','txMeta');
   if(t.review_status!=='godkendt')meta.append(el('span','status review',names[t.review_status]));
@@ -212,16 +215,16 @@ function drawTransactions(){
   const amount=el('span','amount'+(t.amount<0?' out':''),money(t.amount));
   btn.append(left,amount);
   const edit=el('button','inlineCategory txQuickAction','✎');edit.type='button';edit.title='Rediger titel og kategori';
-  edit.setAttribute('aria-label','Rediger titel og kategori for '+t.description);
+  edit.setAttribute('aria-label','Rediger titel og kategori for '+presentTitle(t));
   edit.addEventListener('click',()=>openCategoryDialog([t.transaction_id]));
   top.append(btn,edit);article.append(top);
-  const more=el('div','txdetail',`Kategori: ${t.category} · Underkategori: ${t.subcategory} · Konto-ID: ${t.account_id} · Posterings-ID: ${t.transaction_id}`);
+  const more=el('div','txdetail',`Original banktekst: ${t.description} · Kategori: ${t.category} · Underkategori: ${t.subcategory} · Konto-ID: ${t.account_id} · Posterings-ID: ${t.transaction_id}`);
   more.hidden=true;
   btn.addEventListener('click',()=>{more.hidden=!more.hidden;btn.setAttribute('aria-expanded',String(!more.hidden))});
   article.append(more);
   if(selecting){
    const label=el('label','txCheckbox');const check=document.createElement('input');check.type='checkbox';
-   check.checked=selected.has(t.transaction_id);check.setAttribute('aria-label','Markér '+t.description);
+   check.checked=selected.has(t.transaction_id);check.setAttribute('aria-label','Markér '+presentTitle(t));
    check.addEventListener('change',()=>{if(check.checked)selected.add(t.transaction_id);else selected.delete(t.transaction_id);drawSelection()});
    label.append(check,el('span','','Medtag i markering'));article.append(label);
   }
@@ -357,7 +360,7 @@ function refreshCategoryPreview(){
    (catIsBulk||scope==='single'||text.length>=2);
  const original=demo.find(t=>t.transaction_id===pendingIds[0]);
  const nextTitle=document.getElementById('editDescription').value.trim();
- const titleChanged=!catIsBulk&&Boolean(nextTitle)&&Boolean(original)&&nextTitle!==original.description;
+ const titleChanged=!catIsBulk&&Boolean(nextTitle)&&Boolean(original)&&nextTitle!==presentTitle(original);
  const affected=candidates(),total=affected.reduce((a,t)=>a+t.amount,0);
  const ruleScope=catIsBulk?'kun de markerede':scope==='single'?'kun denne postering':
    scope==='future'?'denne postering og en ny demo-regel for fremtidige match':'historiske match og en demo-regel for fremtiden';
@@ -372,9 +375,9 @@ function openCategoryDialog(ids){
  if(!pendingIds.length)return;
  const primary=demo.find(t=>t.transaction_id===pendingIds[0]);
  const renameArea=document.getElementById('renameArea');renameArea.hidden=catIsBulk;
- document.getElementById('editDescription').value=primary.description;
+ document.getElementById('editDescription').value=presentTitle(primary);
  document.getElementById('renameFeedback').textContent='';
- const suggestions=[...new Set(demo.map(t=>t.description))].filter(Boolean).sort((a,b)=>a.localeCompare(b,'da'));
+ const suggestions=[...new Set(demo.map(t=>presentTitle(t)))].filter(Boolean).sort((a,b)=>a.localeCompare(b,'da'));
  document.getElementById('knownDescriptions').replaceChildren(...suggestions.map(v=>{const el=document.createElement('option');el.value=v;return el}));
  choice.value='';
  document.querySelectorAll('input[name="catScope"]').forEach(r=>r.checked=false);
@@ -382,7 +385,7 @@ function openCategoryDialog(ids){
  document.getElementById('matchText').value=primary.description;
  document.getElementById('catContext').textContent=catIsBulk?
    `${pendingIds.length} markerede posteringer · dette valg omfatter kun markeringen. Der oprettes ingen fælles regel.`:
-   `${primary.description} · ${money(primary.amount)} · ${primary.date}`;
+   `${presentTitle(primary)} · ${money(primary.amount)} · ${primary.date}`;
  document.getElementById('categoryModal').hidden=false;
  refreshCategoryPreview();choice.focus();
 }
@@ -398,7 +401,11 @@ function saveDemoCategories(){
  if(!catIsBulk&&pendingIds.length===1){
    const row=demo.find(t=>t.transaction_id===pendingIds[0]);
    const newTitle=document.getElementById('editDescription').value.trim();
-   if(newTitle&&newTitle!==row.description){row.description=newTitle;titleSaved=true;}
+   if(newTitle&&newTitle!==presentTitle(row)){
+     if(newTitle===row.description)demoDisplayTitles.delete(row.transaction_id);
+     else demoDisplayTitles.set(row.transaction_id,newTitle);
+     titleSaved=true;
+   }
  }
  if(!titleSaved&&!hasValidCategory)return;
  for(const row of matched){
