@@ -1,27 +1,18 @@
-# POW – offentlig designpreview
+# POW – demoen er lukket
 
-Dette repository indeholder **kun en statisk, offentlig designprototype med fiktive testdata** til POW (Privatøkonomi Webapp). Det private projekt og dets Google Apps Script-backend ligger et andet sted og må ikke offentliggøres her.
+Den offentlige designdemo med fiktive data blev lukket 28.12.2026, så den ikke forveksles med den rigtige app. `index.html` er nu en side, der fortæller, at demoen er lukket. GitHub Pages publicerer `main` automatisk.
 
-## Fast hjemmeside
+## Den gamle demo
 
-GitHub Pages skal konfigureres én gang i **Settings → Pages**:
-- Source: `Deploy from a branch`
-- Branch: `main`
-- Folder: `/(root)`
+Den sidste version (designbaseline v9, 500 fiktive posteringer) ligger i historikken:
+[`index.html` i commit `d5e1c79`](https://github.com/devde-on/pow-demo/blob/d5e1c7974c4a82c9027448f6ee70516683921346/index.html).
 
-Efter aktivering publiceres `index.html` automatisk på den **samme adresse**, hver gang filen opdateres på main. Den kan bruges på både computer og Android.
+Se den lokalt uden at åbne demoen for andre:
 
-## Opdateringsprocedure
-
-1. Udvikling/test af designversion med anonymiserede fiktive data.
-2. Kontroller at ingen bankkontonumre, e-mailadresser, bank-CSV-filer, OAuth-nøgler, Google Apps Script-adgang eller netværkskald er med.
-3. Opdater `index.html` på `main` via den tilknyttede GitHub-integration.
-4. GitHub Pages publicerer automatisk denne revision på den samme webadresse. Ved gammel browsercache: genindlæs siden.
-
-**Ingen automatisk synkronisering fra det private POW-repository er aktiveret.** Hver ny prototyperevision overføres bevidst efter kontrol, hvorefter publicering sker automatisk via Pages.
+```
+git show d5e1c7974c4a82c9027448f6ee70516683921346:index.html > demo-v9.html
+```
 
 ## Datasikkerhed
 
-Dette er et **offentligt repository**. Intet her må indeholde private økonomioplysninger, bank-CSV, faktiske posteringer, loginoplysninger, brugeres e-mails eller andre hemmeligheder.
-
-Den aktuelle `index.html` er baseret på POW designpreview v7 med 500 fiktive posteringer. Den bruger ingen ekstern tjeneste og har en Content Security Policy, der blokerer udgående netværksforbindelser.
+Dette er et **offentligt repository**. Intet her må indeholde private økonomioplysninger, bank-CSV, faktiske posteringer, loginoplysninger, e-mailadresser, andre hemmeligheder eller adressen på den rigtige app.
