@@ -2,6 +2,10 @@
 
 Den offentlige designdemo med fiktive data blev lukket 28.12.2026, så den ikke forveksles med den rigtige app. `index.html` er nu en side, der fortæller, at demoen er lukket. GitHub Pages publicerer `main` automatisk.
 
+## Ikon
+
+`ikon-moenter.png` er et neutralt ikon (512 × 512), som vises på startskærm og browserfane. Slet eller omdøb det ikke; et nyt ikon får et nyt filnavn.
+
 ## Den gamle demo
 
 Den sidste version (designbaseline v9, 500 fiktive posteringer) ligger i historikken:
